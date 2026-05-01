@@ -1,6 +1,6 @@
 #include "../include/schema_eds.hpp"
 #include "../include/generateur.hpp"
-#include "../src/utf8.hpp"
+#include "../include/utf8.hpp"
 #include <chrono>
 #include <fstream>
 
@@ -16,7 +16,7 @@ int main() {
     int N = 10'000; // Nombre de trajectoire
     int M = 200; // Nombre de tirages de dans MC
 
-    std::ofstream out("histogramme_figure2.csv");
+    std::ofstream out("../notebooks/datas/01_validations_BS/Figure2_histogramme.csv");
     out << "S_T" << std::endl;
 
         EulerBS BS(r, sigma);  // drift = r (risque-neutre)
@@ -36,7 +36,7 @@ int main() {
         }
 
         out.close();
-        std::cout << "histogramme_figure2.csv a bien été crée" << std::endl;
+        std::cout << "../notebooks/datas/01_validations_BS/Figure2_histogramme.csv a bien été crée" << std::endl;
 
 
     return 0;

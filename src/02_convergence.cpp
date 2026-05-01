@@ -1,7 +1,7 @@
 //bibliothéques
-#include "../../include/schema_eds.hpp"
-#include "../../include/generateur.hpp"
-#include "../../src/utf8.hpp"
+#include "../include/schema_eds.hpp"
+#include "../include/generateur.hpp"
+#include "../include/utf8.hpp"
 #include <chrono>
 #include <fstream>
 #include <cmath>
@@ -106,13 +106,13 @@ int main(){
 
 	//Complétion du CSV
 
-	std::ofstream out("02_convergence_schema.csv");
+	std::ofstream out("../notebooks/datas/02_convergence_schema/Figure5_convergence_schema.csv");
 
 	out << "Euler" << "," << "Milstein" << std::endl;
 	for(int j = 0; j<M_vector.size();j++){
 		out << erreur_Euler[j] << "," << erreur_Milstein[j] << std::endl;
 	}
 	out.close();
-	std::cout << "03_convergence_schema.csv a bien été crée" << std::endl;
+	std::cout << "../notebooks/datas/02_convergence_schema/Figure5_convergence_schema.csv" << std::endl;
 	return 0;
 }

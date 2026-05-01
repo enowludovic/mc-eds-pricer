@@ -1,6 +1,6 @@
-#include "../../include/schema_eds.hpp"
-#include "../..//include/generateur.hpp"
-#include "../../src/utf8.hpp"
+#include "../include/schema_eds.hpp"
+#include "../include/generateur.hpp"
+#include "../include/utf8.hpp"
 #include <chrono>
 #include <fstream>
 
@@ -15,7 +15,7 @@ int main(){
     double T = 1.;
     double t0 = 0.;
     int N = 1'000; // Nombre de trajectoire
-    int M = 200; // Pas de discrétisation dans MC
+    int M = 200; // Pas de discrétisation
     double K = 100.; //Strike
     double dt= T/double(N);
 
@@ -25,7 +25,7 @@ int main(){
     SchemaEDS<double,EulerBS> Schema_BS(s0, t0, BS);
     
 
-    std::ofstream out("03_reduction_de_variance.csv");
+    std::ofstream out("../notebooks/datas/03_reduction_de_variance/Figures6_samples_MC_et_MC_antithetique.csv");
 
     out << "S_T_MC" << "," << "S_T_antithetique" << std::endl;
 
@@ -36,7 +36,7 @@ int main(){
     }
 
     out.close();
-    std::cout << "03_reduction_de_variance.csv a bien été crée" << std::endl;
+    std::cout << "../notebooks/datas/03_reduction_de_variance/Figures6_samples_MC_et_MC_antithetique.csv" << std::endl;
 
 
 	return 0;

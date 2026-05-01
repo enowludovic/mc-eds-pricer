@@ -2,9 +2,9 @@
 // Génère un CSV avec les prix MC et IC pour 5 jeux de paramètres BS
 // Compiler : g++ -std=c++17 -O2 -I include validation_bs.cpp -o validation_bs
 
-#include "../../include/schema_eds.hpp"
-#include "../../include/generateur.hpp"
-#include "../../src/utf8.hpp"
+#include "../include/schema_eds.hpp"
+#include "../include/generateur.hpp"
+#include "../include/utf8.hpp"
 #include <chrono>
 #include <fstream>
 
@@ -25,7 +25,7 @@ int main() {
     int M = 100; // Nombre de tirages de dans MC
 
     // --- Ouverture du CSV ---
-    std::ofstream out("Figure4_validations_bs.csv");
+    std::ofstream out("../notebooks/datas/01_validations_BS/Figure4_validations_bs.csv");
     out << "S0,K,r,sigma,T,prix_mc,demi_ic" << std::endl;
 
     for (const auto& p : jeux) {
@@ -59,7 +59,7 @@ int main() {
     }
 
     out.close();
-    std::cout << "\nFigure4_validations_bs.csv a bien été crée." << std::endl;
+    std::cout << "\n../notebooks/datas/01_validations_BS/Figure4_validations_bs.csv a bien été crée." << std::endl;
 
     return 0;
 }

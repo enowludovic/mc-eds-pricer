@@ -1,6 +1,6 @@
 #include "../include/schema_eds.hpp"
 #include "../include/generateur.hpp"
-#include "../src/utf8.hpp"
+#include "../include/utf8.hpp"
 #include <chrono>
 #include <fstream>
 
@@ -24,11 +24,11 @@ int main(){
 	EulerBS BS(r, sigma_bs);
 	SchemaEDS<double, EulerBS> Schema_BS(s0_bs,0.,BS);
 
-	std::vector<double> trajectoire_bs1 = Schema_BS.trajectoire(dt_bs, N_bs, G1);
-	std::vector<double> trajectoire_bs2 = Schema_BS.trajectoire(dt_bs, N_bs, G2);
-	std::vector<double> trajectoire_bs3 = Schema_BS.trajectoire(dt_bs, N_bs, G3);
+	std::vector<double> trajectoire_bs1 = Schema_BS.trajectoire(T_bs, N_bs, G1);
+	std::vector<double> trajectoire_bs2 = Schema_BS.trajectoire(T_bs, N_bs, G2);
+	std::vector<double> trajectoire_bs3 = Schema_BS.trajectoire(T_bs, N_bs, G3);
 
-	std::ofstream out1("Figure1_Trajectoires_BS.csv");
+	std::ofstream out1("../notebooks/datas/01_validations_BS/Figure1_Trajectoires_BS.csv");
 
 	out1 << "t,trajec1,trajec2,trajec3" << std::endl;
 
@@ -41,7 +41,7 @@ int main(){
 
 	out1.close();
 
-	std::cout << "Figure1_Trajectoires_BS.csv a bien été crée" << std::endl;
+	std::cout << "../notebooks/datas/01_validations_BS/Figure1_Trajectoires_BS.csv a bien été crée" << std::endl;
 
 	/*** Ornstein-Uhlenbeck ***/
 
@@ -56,11 +56,11 @@ int main(){
 	EulerOU OU(teta_ou, m, sigma_ou);
 	SchemaEDS<double, EulerOU> Schema_OU(s0_ou,0.,OU);
 
-	std::vector<double> trajectoire_ou1 = Schema_OU.trajectoire(dt_ou, N_ou, G1);
-	std::vector<double> trajectoire_ou2 = Schema_OU.trajectoire(dt_ou, N_ou, G2);
-	std::vector<double> trajectoire_ou3 = Schema_OU.trajectoire(dt_ou, N_ou, G3);
+	std::vector<double> trajectoire_ou1 = Schema_OU.trajectoire(T_ou, N_ou, G1);
+	std::vector<double> trajectoire_ou2 = Schema_OU.trajectoire(T_ou, N_ou, G2);
+	std::vector<double> trajectoire_ou3 = Schema_OU.trajectoire(T_ou, N_ou, G3);
 
-	std::ofstream out2("Figure1_Trajectoires_OU.csv");
+	std::ofstream out2("../notebooks/datas/01_validations_BS/Figure1_Trajectoires_OU.csv");
 
 	out2 << "t,trajec1,trajec2,trajec3" << std::endl;
 
@@ -73,7 +73,7 @@ int main(){
 
 	out2.close();
 
-	std::cout << "Figure1_Trajectoires_OU.csv a bien été crée" << std::endl;
+	std::cout << "../notebooks/datas/01_validations_BS/Figure1_Trajectoires_OU.csv a bien été crée" << std::endl;
 
 
 
@@ -90,11 +90,11 @@ int main(){
 	EulerCIR CIR(kappa, teta_cir, sigma_cir);
 	SchemaEDS<double, EulerCIR> Schema_CIR(s0_cir,0.,CIR);
 
-	std::vector<double> trajectoire_cir1 = Schema_CIR.trajectoire(dt_cir, N_cir, G1);
-	std::vector<double> trajectoire_cir2 = Schema_CIR.trajectoire(dt_cir, N_cir, G2);
-	std::vector<double> trajectoire_cir3 = Schema_CIR.trajectoire(dt_cir, N_cir, G3);
+	std::vector<double> trajectoire_cir1 = Schema_CIR.trajectoire(T_cir, N_cir, G1);
+	std::vector<double> trajectoire_cir2 = Schema_CIR.trajectoire(T_cir, N_cir, G2);
+	std::vector<double> trajectoire_cir3 = Schema_CIR.trajectoire(T_cir, N_cir, G3);
 
-	std::ofstream out3("Figure1_Trajectoires_CIR.csv");
+	std::ofstream out3("../notebooks/datas/01_validations_BS/Figure1_Trajectoires_CIR.csv");
 
 	out3 << "t,trajec1,trajec2,trajec3" << std::endl;
 
@@ -107,7 +107,7 @@ int main(){
 
 	out3.close();
 
-	std::cout << "Figure1_Trajectoires_CIR.csv a bien été crée" << std::endl;
+	std::cout << "../notebooks/datas/01_validations_BS/Figure1_Trajectoires_CIR.csv a bien été crée" << std::endl;
 
 
 
